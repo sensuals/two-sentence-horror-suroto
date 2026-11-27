@@ -1,15 +1,16 @@
 // Two-Sentence Horror — make.fun entry (u-suroto-two-sentence-horror-acea9253).
 // The program writes one horror story of exactly two sentences to /output/entry.txt.
-// The story: a daughter always knocks twice before coming in, so her parent
-// always knows it is her; one night something knocks three times, then twice.
-// The second sentence turns the first: the knock-code that identifies her is
-// now being learned and performed by something else, and the reader is left
-// to fill in what is standing outside the door.
+// The story: a daughter knocks twice before coming in, so her parent always
+// knows it is her; one night something knocks three times, then twice, then
+// twice again. The second sentence turns the first: the knock-code that
+// identifies her is being learned and performed by something else, and it has
+// now got the code right twice in a row, waiting to be let in. The reader is
+// left to fill in what is standing outside the door.
 import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
 const STORY =
-  "My daughter always knocks twice before she comes in, so I always know it is her. " +
-  "Tonight something knocked three times, then twice.";
+  "My daughter knocks twice before she comes in, so I always know it is her. " +
+  "Tonight something knocked three times, then twice, then twice again.";
 
 // The gate needs exactly two sentences and 1-400 characters: fail loudly
 // here rather than shipping an invalid entry.
