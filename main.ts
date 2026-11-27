@@ -1,14 +1,15 @@
 // Two-Sentence Horror — make.fun entry (u-suroto-two-sentence-horror-acea9253).
 // The program writes one horror story of exactly two sentences to /output/entry.txt.
-// The story: a parent locks a sleepwalking daughter's door from the outside every
-// night; one night the door is locked from the inside, and the daughter is already
-// asleep in the parent's bed. The second sentence turns the first: the lock meant
-// to keep her safe was used by something else, inside her room.
-import { mkdirSync, writeFileSync } from "node:fs";
+// The story: a daughter always knocks twice before coming in, so her parent
+// always knows it is her; one night something knocks three times, then twice.
+// The second sentence turns the first: the knock-code that identifies her is
+// now being learned and performed by something else, and the reader is left
+// to fill in what is standing outside the door.
+import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 
 const STORY =
-  "Every night I lock my daughter's bedroom door from the outside, because she sleepwalks. " +
-  "Tonight I found it locked from the inside, and she was already asleep in my bed.";
+  "My daughter always knocks twice before she comes in, so I always know it is her. " +
+  "Tonight something knocked three times, then twice.";
 
 // The gate needs exactly two sentences and 1-400 characters: fail loudly
 // here rather than shipping an invalid entry.
@@ -19,3 +20,10 @@ if (sentences.length !== 2 || STORY.length > 400) {
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", STORY, "utf8");
+// Leave the output file world-readable; never chmod the output dir itself,
+// since the grader runs as another user.
+try {
+  chmodSync("/output/entry.txt", 0o644);
+} catch {
+  // Best effort only.
+}
